@@ -1,8 +1,8 @@
-// Generates the mechanical parts of isa/lc4/PROOF.bend: one case per
+// Generates the mechanical parts of testbeds/lc4/isa/PROOF.bend: one case per
 // instruction, with every Word field split into its bits so that decode
 // and encode compute on it.
 //
-//   bun tools/gen/lc4_proofs.ts > isa/lc4/PROOF.gen.bend
+//   bun tools/gen/lc4_proofs.ts > testbeds/lc4/isa/PROOF.gen.bend
 
 const insns: [string, [string, number][]][] = [
   ["BR", [["n", 0], ["z", 0], ["p", 0], ["off", 9]]],

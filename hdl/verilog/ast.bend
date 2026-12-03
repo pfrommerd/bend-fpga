@@ -134,6 +134,9 @@ type Item is Data:
   IInst{mod: String, params: List<&2, Conn>, name: String, conns: List<&2, Conn>}
                                             # mod #(params) name (conns);
   IAlways{sens: List<&2, Sens>, body: Stmt} # always @(sens) body
+  IInitial{body: Stmt}                      # initial body
+  IMem{signed: Bool, range: Maybe<&2, Range>, name: String, lo: Expr, hi: Expr}
+                                            # reg [15:0] name [lo:hi];
   INil{}
   ICon{h: Item, t: Item}
 

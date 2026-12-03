@@ -316,6 +316,10 @@ def item(i: A.Item, k: List<&2, K.Tok>) -> List<&2, K.Tok>:
       id(m, iparams(ps, id(n, sym(K.PLParen{}, conns(cs, sym(K.PRParen{}, sym(K.PSemi{}, k)))))))
     case A.IAlways{ss, b}:
       kw(K.KwAlways{}, sym(K.PAt{}, sym(K.PLParen{}, sens(ss, sym(K.PRParen{}, stmt(b, k))))))
+    case A.IInitial{b}:
+      kw(K.KwInitial{}, stmt(b, k))
+    case A.IMem{s, r, n, lo, hi}:
+      kw(K.KwReg{}, signed(s, range(r, id(n, sym(K.PLBrack{}, expr(lo, sym(K.PColon{}, expr(hi, sym(K.PRBrack{}, sym(K.PSemi{}, k))))))))))
     case A.INil{}:
       k
     case A.ICon{h, t}:

@@ -11,7 +11,7 @@ import ../hdl/verilog/tok.bend as K
 import ../hdl/verilog/lex.bend as L
 import ../hdl/verilog/parse.bend as P
 import ../hdl/verilog/print.bend as Pr
-import ../isa/lc4/trace.bend as T
+import ../testbeds/lc4/isa/trace.bend as T
 
 def front.go(r: Result<&2, &2, String, List<&2, K.Tok>>) -> Result<&2, &2, String, A.Design>:
   match r:

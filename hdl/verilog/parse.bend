@@ -600,6 +600,19 @@ def for_item(h: ForHead, body: A.Item) -> A.Item:
     case ForHead{v, init, cond, step, l}:
       A.IFor{v, init, cond, step, l, body}
 
+# after reg [signed] [range]: a memory (name [lo:hi];) or declarations
+def reg_rest(+f: Nat, s: Bool, rg: Maybe<&2, A.Range>, ts: List<&2, K.Tok>) -> PR(A.Item):
+  match ts:
+    case Con{K.KId{n}, Con{K.KSym{K.PLBrack{}}, t}}:
+      expr(f, t, A.Item, lo => r =>
+        expect(A.Item, K.PColon{}, r, r2 =>
+          expr(f, r2, A.Item, hi => r3 =>
+            expect(A.Item, K.PRBrack{}, r3, r4 =>
+              expect(A.Item, K.PSemi{}, r4, r5 => ok(A.Item, A.IMem{s, rg, n, lo, hi}, r5))))))
+    case ts:
+      then(List<&2, A.Decl>, A.Item, decls(f, None{}, ts), ds => r3 =>
+        expect(A.Item, K.PSemi{}, r3, r4 => ok(A.Item, A.INet{A.NReg{}, s, rg, ds}, r4)))
+
 type IM is Data:
   IOne{}     # one item
   IList{}    # items up to (not past) end or endmodule
@@ -619,9 +632,9 @@ def pi(+fuel: Nat, mode: IM, +ts: List<&2, K.Tok>) -> PR(A.Item):
                     expect(A.Item, K.PSemi{}, r3, r4 => ok(A.Item, A.INet{A.NWire{}, s, rg, ds}, r4)))))
             case Con{K.KKw{K.KwReg{}}, t}:
               signed(t, A.Item, s => r =>
-                range(f, r, A.Item, rg => r2 =>
-                  then(List<&2, A.Decl>, A.Item, decls(f, None{}, r2), ds => r3 =>
-                    expect(A.Item, K.PSemi{}, r3, r4 => ok(A.Item, A.INet{A.NReg{}, s, rg, ds}, r4)))))
+                range(f, r, A.Item, rg => r2 => reg_rest(f, s, rg, r2)))
+            case Con{K.KKw{K.KwInitial{}}, t}:
+              then(A.Stmt, A.Item, ps(f, SOne{}, t), b => r => ok(A.Item, A.IInitial{b}, r))
             case Con{K.KKw{K.KwAssign{}}, t}:
               delay(f, t, A.Item, d => r =>
                 lvalue(f, r, A.Item, l => r2 =>

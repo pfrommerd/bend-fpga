@@ -23,6 +23,7 @@ type Kw is Data:
   KwBegin{}
   KwEnd{}
   KwAlways{}
+  KwInitial{}
   KwPosedge{}
   KwNegedge{}
   KwOr{}
@@ -111,6 +112,8 @@ def Kw.text(k: Kw) -> String:
       "end"
     case KwAlways{}:
       "always"
+    case KwInitial{}:
+      "initial"
     case KwPosedge{}:
       "posedge"
     case KwNegedge{}:
@@ -198,7 +201,7 @@ def Sym.text(s: Sym) -> String:
       "||"
 
 def kws() -> List<&2, Kw>:
-  [KwModule{}, KwEndmodule{}, KwInput{}, KwOutput{}, KwInout{}, KwWire{}, KwReg{}, KwSigned{}, KwParameter{}, KwLocalparam{}, KwAssign{}, KwGenvar{}, KwFor{}, KwBegin{}, KwEnd{}, KwAlways{}, KwPosedge{}, KwNegedge{}, KwOr{}, KwIf{}, KwElse{}]
+  [KwModule{}, KwEndmodule{}, KwInput{}, KwOutput{}, KwInout{}, KwWire{}, KwReg{}, KwSigned{}, KwParameter{}, KwLocalparam{}, KwAssign{}, KwGenvar{}, KwFor{}, KwBegin{}, KwEnd{}, KwAlways{}, KwInitial{}, KwPosedge{}, KwNegedge{}, KwOr{}, KwIf{}, KwElse{}]
 
 def syms() -> List<&2, Sym>:
   [PLParen{}, PRParen{}, PLBrack{}, PRBrack{}, PLBrace{}, PRBrace{}, PComma{}, PSemi{}, PColon{}, PQuest{}, PDot{}, PHash{}, PAt{}, PEq{}, PTilde{}, PBang{}, PMinus{}, PPlus{}, PStar{}, PSlash{}, PPercent{}, PAmp{}, PPipe{}, PCaret{}, PShl{}, PShr{}, PSshl{}, PSshr{}, PLt{}, PLe{}, PGt{}, PGe{}, PEqEq{}, PNe{}, PAndAnd{}, POrOr{}]

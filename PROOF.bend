@@ -2,6 +2,9 @@
 
 import Base
 import ./LAWS.bend as Laws
-import ./isa/lc4/PROOF.bend as Lc4
-import ./chips/lc4_single/PROOF.bend as Single
-import ./chips/lc4_multi/PROOF.bend as Multi
+import ./hdl/PROOF.bend as Hdl
+import ./hdl/hw/refine.bend as Refine
+import ./testbeds/counter/PROOF.bend as Counter
+import ./testbeds/lc4/isa/PROOF.bend as Lc4
+import ./testbeds/lc4/single/PROOF.bend as Lc4Single
+import ./testbeds/lc4/multi/PROOF.bend as Lc4Multi
